@@ -1,0 +1,30 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/env",
+    "python.terminal.activateEnvironment": true,
+    "python.terminal.activateEnvInCurrentTerminal": true,
+    "python.linting.enabled": true,
+    "python.linting.flake8Enabled": true,
+    "python.formatting.provider": "black",
+    "python.formatting.blackArgs": ["--line-length", "88"],
+    "python.sortImports.args": ["--profile", "black"],
+    "[python]": {
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    "terminal.integrated.env.windows": {
+        "PYTHONPATH": "${workspaceFolder}"
+    },
+    "python.testing.pytestArgs": [
+        "tests",
+        "-v",  // 添加：详细输出
+        "--log-cli-level=INFO",  // 添加：显示INFO级别日志
+        "--log-cli-format=%(asctime)s [%(levelname)8s] %(message)s (%(filename)s:%(lineno)s)",  // 添加：日志格式
+        "--log-cli-date-format=%Y-%m-%d %H:%M:%S",  // 添加：日期格式
+        "-s"  // 添加：禁用输出捕获
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true
+}
+
